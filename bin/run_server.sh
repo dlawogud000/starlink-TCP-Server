@@ -310,6 +310,9 @@ plot_server_graphs() {
 
     python3 "$BASE_DIR/graph/retransmission.py" "$OUT_DIR" \
       > "$OUT_DIR/plot_retransmission.stdout.log" 2>&1 || true
+
+    # python3 "$BASE_DIR/graph/pcap_log_plot.py" "$OUT_DIR" \
+    #   > "$OUT_DIR/plot_pcap_log.stdout.log" 2>&1 || true
   fi
 
   # python3 "$BASE_DIR/graph/iperf_jsh.py" "$OUT_DIR" \
@@ -424,6 +427,20 @@ while [ "$STOP_REQUESTED" -eq 0 ]; do
     [ -f "$FINAL_OUT_DIR/server_rtt.csv" ] && echo "[INFO] Saved app-level RTT result to $FINAL_OUT_DIR/server_rtt.csv"
 
     stop_all_monitors
+
+    sync
+
+    # PCAP="$FINAL_OUT_DIR/server_tcpdump.pcap"
+
+    # if [[ -s "$PCAP" ]]; then
+    #     python3 \
+    #         "$BASE_DIR/graph/pcap_to_log.py" \
+    #         "$PCAP" \
+    #         --ports 20075 20076
+    # else
+    #     echo "[WARN] PCAP missing or empty"
+    # fi
+
     plot_server_graphs "$FINAL_OUT_DIR" "$PROTOCOL"
 
     reset_state
