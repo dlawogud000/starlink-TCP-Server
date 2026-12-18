@@ -7,7 +7,7 @@ BASE_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
 LOG_ROOT="$BASE_DIR/logs"
 PARSER="$BASE_DIR/graph/pcap_to_log.py"
 
-for dir in "$LOG_ROOT"/*1019*; do
+for dir in "$LOG_ROOT"/*auto*; do
     # 매칭되는 디렉터리가 없을 경우
     [[ -d "$dir" ]] || continue
 

@@ -13,7 +13,7 @@ echo "[INFO] PCAP RTT plot batch"
 echo "[INFO] Log root: $LOG_ROOT"
 echo "========================================"
 
-for dir in "$LOG_ROOT"/*1019*; do
+for dir in "$LOG_ROOT"/*auto*; do
     [[ -d "$dir" ]] || continue
 
     RTT_LOG="$dir/pcap_delivery_delay.log"
